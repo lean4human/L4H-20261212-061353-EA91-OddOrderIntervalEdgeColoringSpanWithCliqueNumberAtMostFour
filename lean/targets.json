@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-061353-EA91-OddOrderIntervalEdgeColoringSpanWithCliqueNumberAtMostFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For an odd integer $n\\ge 3$, let $M_4(n)$ be the largest span of an interval edge coloring among the finite simple graphs on exactly $n$ vertices that have at least one edge and contain no $K_5$. Prove that $$M_4(n)=\\frac{3n-5}{2}.$$ Establish both attainment and the upper bound for every such graph and coloring.",
+          "title": "Maximum interval edge-coloring span at odd order with clique number at most four",
+          "value": "The exact formula identifies the attainable maximum for every odd order under a clique bound of four."
+        },
+        "zh": {
+          "statement": "给定奇整数 $n\\ge 3$。在恰有 $n$ 个顶点、至少有一条边且不含 $K_5$ 的有限简单图中，设 $M_4(n)$ 为所有区间边着色可达到的最大跨度。证明 $$M_4(n)=\\frac{3n-5}{2}.$$ 给出达到该值的着色，并证明任意符合条件的图及其区间边着色的跨度都不超过该值。",
+          "title": "团数至多为四的奇阶图的区间边着色最大跨度",
+          "value": "该精确公式确定了团数至多为四时每个奇数阶可达到的最大跨度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yu-Chia Lin"
+        ],
+        "locator": "Section Eleven, Concluding perspective, printed page 31. The restricted formula follows from Section Eight and Theorem Ten point Two and Corollary Ten point Four in Section Ten.",
+        "path": "README.md",
+        "prior_credit": "Yu-Chia Lin supplied the sharp upper bound after rounding, the chain of pairs, and the pendant-edge extension in version one. Their combination gives this corollary. Trureturing formalized the exact odd-order branch.",
+        "revision": "8598057054cb86986b967b5c5893bc1975799f67",
+        "sha256": "8ed6ebec5e836dde07acc239b8311afb885ab2461818cf808c099325ca024ef7"
+      },
+      "state": "preparing",
+      "target_digest": "f7b9b4d8baa242e2176c2a4b9501f09e812b4225873d9998d41e7e753becac02"
+    }
+  }
 }
