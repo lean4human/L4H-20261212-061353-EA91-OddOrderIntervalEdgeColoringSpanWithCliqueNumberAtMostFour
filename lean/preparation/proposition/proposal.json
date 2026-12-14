@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an odd integer $n\\ge 3$",
+      "id": "odd-order",
+      "lean_fragment": "  ∀ n : ℕ, 3 ≤ n → Odd n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "finite simple graphs on exactly $n$ vertices that have at least one edge and contain no $K_5$.",
+      "id": "graph-class",
+      "lean_fragment": "      {w : ℕ | 0 < w ∧\n        ∃ G : LinIntervalColoring n w,\n          (SimpleGraph.fromRel (fun u v : Fin n => (u, v) ∈ G.edges)).CliqueFree 5}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A coloring of span $w$ uses every color in $\\{1,\\ldots,w\\}$.",
+      "id": "global-palette",
+      "lean_fragment": "  palette : ∀ e ∈ edges, 1 ≤ color e ∧ color e ≤ span\n  proper : ∀ e ∈ edges, ∀ f ∈ edges, ∀ v ∈ ({e.1, e.2} : Finset (Fin n)),\n    v ∈ ({f.1, f.2} : Finset (Fin n)) → color e = color f → e = f\n  covers : ∀ t : ℕ, 1 ≤ t → t ≤ span → ∃ e ∈ edges, color e = t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Edges sharing a vertex have distinct colors. At each nonisolated vertex $v$, the incident colors form an interval of consecutive integers of length $d(v)$, the degree of $v$.",
+      "id": "incident-spectra",
+      "lean_fragment": "  proper : ∀ e ∈ edges, ∀ f ∈ edges, ∀ v ∈ ({e.1, e.2} : Finset (Fin n)),\n    v ∈ ({f.1, f.2} : Finset (Fin n)) → color e = color f → e = f\n  covers : ∀ t : ℕ, 1 ≤ t → t ≤ span → ∃ e ∈ edges, color e = t\n  first : Fin n → ℕ\n  stop : Fin n → ℕ\n  spectrum : ∀ v : Fin n, ∀ t : ℕ,\n    (∃ e ∈ edges, color e = t ∧ v ∈ ({e.1, e.2} : Finset (Fin n))) ↔\n      first v ≤ t ∧ t < stop v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Isolated vertices have empty incident palettes and count toward $n$. Disconnected graphs are allowed.",
+      "id": "isolates-and-components",
+      "lean_fragment": "structure LinIntervalColoring (n span : ℕ) where\n  edges : Finset (Fin n × Fin n)\n  color : Fin n × Fin n → ℕ\n  ordered : ∀ e ∈ edges, e.1 < e.2\n  palette : ∀ e ∈ edges, 1 ≤ color e ∧ color e ≤ span\n  proper : ∀ e ∈ edges, ∀ f ∈ edges, ∀ v ∈ ({e.1, e.2} : Finset (Fin n)),\n    v ∈ ({f.1, f.2} : Finset (Fin n)) → color e = color f → e = f\n  covers : ∀ t : ℕ, 1 ≤ t → t ≤ span → ∃ e ∈ edges, color e = t\n  first : Fin n → ℕ\n  stop : Fin n → ℕ\n  spectrum : ∀ v : Fin n, ∀ t : ℕ,\n    (∃ e ∈ edges, color e = t ∧ v ∈ ({e.1, e.2} : Finset (Fin n))) ↔\n      first v ≤ t ∧ t < stop v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $$M_4(n)=\\frac{3n-5}{2}.$$ Establish both attainment and the upper bound for every such graph and coloring.",
+      "id": "exact-maximum",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n → Odd n →\n    IsGreatest\n      {w : ℕ | 0 < w ∧\n        ∃ G : LinIntervalColoring n w,\n          (SimpleGraph.fromRel (fun u v : Fin n => (u, v) ∈ G.edges)).CliqueFree 5}\n      ((3 * n - 5) / 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-8598057054cb86986b967b5c5893bc1975799f67",
+  "reading": {
+    "en": {
+      "contribution": "For every odd order of at least three, the greatest span is half of three times the order minus five. Specializing and rounding Lin’s upper bound gives the universal inequality. Extending an even order chain by a pendant edge gives attainment.",
+      "credit": "Yu-Chia Lin posed the question in Section 11 and provided the written ingredients in Theorem 10.2, Corollary 10.4 and Section 8 of arXiv:2612.05310v1. Trureturing supplied the formal proof of the odd order case with clique number at most four.",
+      "motivation": "Lin asks about the remaining nondivisible cases for the maximal interval edge coloring span under a clique bound. This entry concerns odd orders and a clique number of at most four.",
+      "statement": "For an odd integer $n\\ge 3$, let $M_4(n)$ be the largest span of an interval edge coloring among the finite simple graphs on exactly $n$ vertices that have at least one edge and contain no $K_5$. Prove that $$M_4(n)=\\frac{3n-5}{2}.$$ Establish both attainment and the upper bound for every such graph and coloring.",
+      "title": "Maximum interval edge-coloring span at odd order with clique number at most four"
+    },
+    "zh": {
+      "contribution": "对每个至少为三的奇数阶，最大跨度是该阶数的三倍减去五所得差的一半。将 Lin 的上界专门化并取整，再给偶阶链加一条悬挂边达到该值。",
+      "credit": "Yu-Chia Lin 在 arXiv:2612.05310v1 第 11 节提出问题，第 10 节定理 10.2、推论 10.4 和第 8 节提供书面证明材料。Trureturing 在固定提交中形式化了解答。",
+      "motivation": "Lin 在结语中提出团数受限时，区间边着色最大跨度的其余非整除情形。本题处理奇数阶且团数至多四的情形。",
+      "statement": "给定奇整数 $n\\ge 3$。在恰有 $n$ 个顶点、至少有一条边且不含 $K_5$ 的有限简单图中，设 $M_4(n)$ 为所有区间边着色可达到的最大跨度。证明 $$M_4(n)=\\frac{3n-5}{2}.$$ 给出达到该值的着色，并证明任意符合条件的图及其区间边着色的跨度都不超过该值。",
+      "title": "团数至多为四的奇阶图的区间边着色最大跨度"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-061353-EA91-OddOrderIntervalEdgeColoringSpanWithCliqueNumberAtMostFour",
+  "review_scope": {
+    "boundary_cases": "n=3 时极值为 2，由两色 P₃ 达到，构造的偶阶种子为 K₂。n≤2 和偶数 n 位于题目量词范围之外。正跨度的覆盖条件排除无边图，孤立点可取 first=stop。偶阶种子有 L=1 时的团数单独由 K₂ 给出。",
+    "correspondence": {
+      "conclusion": "IsGreatest 要求 ((3 * n - 5) / 2) 本身可实现，且任意候选跨度 w 都不超过它。n≥3 且为奇数使自然数减法无截断、除法给出精确整数。",
+      "correspondence": "任一书面见证可将顶点编号为 Fin n 并定向每条边的存储端点，边外颜色可任意补齐。谱取最小色及最大色加一，孤立点取空区间。反向用 fromRel 恢复无向图，palette、proper、covers、spectrum 给出书面要求的着色。两向保留跨度。",
+      "definitions": "Lin v1 §1 的 W(G) 是单图可实现的最大跨度，§10 的 M₄(n) 再对固定阶、可区间着色、禁 K₅ 的图取最大。冻结 Lean 直接对这些图的所有着色跨度取最大。LinIntervalColoring 用递增端点对、颜色覆盖、正常着色及半开区间谱编码同一数据。",
+      "hypotheses": "∀ n : ℕ, 3 ≤ n → Odd n 对应原题的每个奇数阶。Fin n 固定顶点数，递增端点对给出有限简单图，CliqueFree 5 排除 K₅。正跨度与 covers 共同保证至少一条边。",
+      "reviewer": "site-review-S9uUYGu2l0RNNNT28qEbvD7csnmYEkWpJHbsh0T7bWQ",
+      "scope": "题目是 §11 非整除分支中团队选取的 r=4、奇数 n≥3 特例。纸本上界加构造完整确定该分支，固定提交也对同一分支给出 精确最大跨度定理。无团限制的奇阶问题、一般 r 的剩余情形和偶阶整除等式分别有各自范围。",
+      "source_statement": "冻结 README 第 5 行和登记的双语陈述要求对每个奇数 n≥3 求 K₅-free 图的区间边着色最大跨度。Lin v1 §11 提出一般方向，§10 式 (27)、推论 10.4 与 §8 合起来给出这个特例的等式。"
+    },
+    "dependencies": "冻结 Target.lean 只导入 Mathlib 并用本地 LinIntervalColoring。书面论证使用 Lin v1 §1、§8、§10。固定提交的解答采用自己的 Coloring、事件割、势函数、证书及 Mathlib Turán 条目，依据其源文件审查陈述与证明。",
+    "domains": "n 和 w 取自然数，n 为顶点数，w 为正跨度。图可重新标号为 Fin n，允许孤立点和多个连通分量。每个颜色是 1 到 w 的整数，端点对的颜色只在边集中有意义。",
+    "nonvacuity": "每个允许的 n 都有显式达到者。取 n−1 阶 P_{(n−1)/2} ⊠ K₂，在最大色边的一个端点添加颜色高一的叶边。每阶也可用一个边加孤立点给出跨度 1 的候选。",
+    "preparer": "site-publication-8598057054cb86986b967b5c5893bc1975799f67",
+    "reviewer": "site-review-S9uUYGu2l0RNNNT28qEbvD7csnmYEkWpJHbsh0T7bWQ",
+    "source_sha256": "8ed6ebec5e836dde07acc239b8311afb885ab2461818cf808c099325ca024ef7",
+    "target_digest": "f7b9b4d8baa242e2176c2a4b9501f09e812b4225873d9998d41e7e753becac02"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yu-Chia Lin"
+    ],
+    "locator": "Section Eleven, Concluding perspective, printed page 31. The restricted formula follows from Section Eight and Theorem Ten point Two and Corollary Ten point Four in Section Ten.",
+    "path": "README.md",
+    "prior_credit": "Yu-Chia Lin supplied the sharp upper bound after rounding, the chain of pairs, and the pendant-edge extension in version one. Their combination gives this corollary. Trureturing formalized the exact odd-order branch.",
+    "revision": "8598057054cb86986b967b5c5893bc1975799f67",
+    "sha256": "8ed6ebec5e836dde07acc239b8311afb885ab2461818cf808c099325ca024ef7"
+  },
+  "source_digest": "8ed6ebec5e836dde07acc239b8311afb885ab2461818cf808c099325ca024ef7",
+  "sources": {
+    "README.md": {
+      "sha256": "8ed6ebec5e836dde07acc239b8311afb885ab2461818cf808c099325ca024ef7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nstructure LinIntervalColoring (n span : ℕ) where\n  edges : Finset (Fin n × Fin n)\n  color : Fin n × Fin n → ℕ\n  ordered : ∀ e ∈ edges, e.1 < e.2\n  palette : ∀ e ∈ edges, 1 ≤ color e ∧ color e ≤ span\n  proper : ∀ e ∈ edges, ∀ f ∈ edges, ∀ v ∈ ({e.1, e.2} : Finset (Fin n)),\n    v ∈ ({f.1, f.2} : Finset (Fin n)) → color e = color f → e = f\n  covers : ∀ t : ℕ, 1 ≤ t → t ≤ span → ∃ e ∈ edges, color e = t\n  first : Fin n → ℕ\n  stop : Fin n → ℕ\n  spectrum : ∀ v : Fin n, ∀ t : ℕ,\n    (∃ e ∈ edges, color e = t ∧ v ∈ ({e.1, e.2} : Finset (Fin n))) ↔\n      first v ≤ t ∧ t < stop v\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n → Odd n →\n    IsGreatest\n      {w : ℕ | 0 < w ∧\n        ∃ G : LinIntervalColoring n w,\n          (SimpleGraph.fromRel (fun u v : Fin n => (u, v) ∈ G.edges)).CliqueFree 5}\n      ((3 * n - 5) / 2)\n",
+    "state": "preparing",
+    "target_digest": "f7b9b4d8baa242e2176c2a4b9501f09e812b4225873d9998d41e7e753becac02"
+  },
+  "target_id": "proposition"
+}

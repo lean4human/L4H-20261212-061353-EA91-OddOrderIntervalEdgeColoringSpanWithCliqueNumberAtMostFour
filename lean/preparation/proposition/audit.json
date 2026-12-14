@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "最小阶为 3。偶数及低于 3 的阶数由假设排除。",
+      "clause": "odd-order",
+      "conclusion": "每个满足条件的阶数都得到一个精确值。",
+      "definitions": "阶数为顶点数。由 n≥3，书面正整数域与 Lean 自然数域在此等价。",
+      "dependencies": "Lin §11 提供问题范围，固定解答第 325 行给出同一量词和假设。",
+      "hypotheses": "奇性与下界同时保留。r 固定为 4，因而 4∤2n。",
+      "nonvacuity": "取 n=2L+1、L≥1 即遍历全部允许的阶数。",
+      "quantifiers": "对所有自然数 n 逐个断言，假设 3≤n 及 Odd n。中文给定奇整数 n≥3 与英文一致。",
+      "scope_and_credit": "这是题组从 Lin 的剩余非整除情形中选取的特例。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "禁 K₅ 在 n=3、4 自动满足。孤立点仍占一个 Fin n 元素。",
+      "clause": "graph-class",
+      "conclusion": "候选集合正是书面图类能达到的跨度。",
+      "definitions": "Fin n 给出恰好 n 个顶点，ordered 将每条无向边存成唯一递增端点对。fromRel 将它们恢复成无向简单图。CliqueFree 5 等价于团数至多四。",
+      "dependencies": "Target 的 edges、ordered、covers 与 SimpleGraph.fromRel。Lin §1 和 §10 分别规定图的通用条件与团限制。",
+      "hypotheses": "0<w 配合 covers 在颜色 1 给出边。团限制施加于整张图。",
+      "nonvacuity": "n≥3 时，一个颜色为 1 的边和 n−2 个孤立点给出候选跨度 1。",
+      "quantifiers": "对固定 n 枚举一切正跨度 w 及每个跨度的 LinIntervalColoring n w 见证。",
+      "scope_and_credit": "同 Lin 的 M₄ 图类。固定解答第 44 至 45 行以相同的关系恢复简单图。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "span=1 时恰要求边上只用颜色 1 且至少一条边使用它。",
+      "clause": "global-palette",
+      "conclusion": "span 与书面使用的全局跨度相同。",
+      "definitions": "边上的颜色值介于 1 与 span，且区间中的每色均出现，故全局色集合恰为 {1,…,span}。",
+      "dependencies": "Target 的 palette、covers。冻结登记双语定义与 Lin §1 一致。",
+      "hypotheses": "只在实际边上约束颜色。候选跨度由目标限定为正数。",
+      "nonvacuity": "两色路径覆盖 1、2，一般的叶边扩展覆盖原范围和新最大色。",
+      "quantifiers": "palette 对每条存储边，covers 对每个 1≤t≤span 的自然数 t。",
+      "scope_and_credit": "Lin §8 的扩展保持所有旧色并增加一个颜色，覆盖条件随跨度一起延长。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "度一给单点谱，度零可取 first=stop。",
+      "clause": "incident-spectra",
+      "conclusion": "非孤立点的谱是长度等于度的连续整数区间。",
+      "definitions": "同端点且同色的两条边必须相等。颜色实际出现当且仅当位于 [first v, stop v)，因此谱连续。proper 给出关联边到颜色的单射，实际谱的基数即度。",
+      "dependencies": "Target 的 proper、first、stop、spectrum。Lin §1 给出正常边着色与非孤立顶点的连续性。",
+      "hypotheses": "相邻边约束和逐点连续性均要求成立。",
+      "nonvacuity": "P₃ 两端为单点谱，中间顶点的谱为 {1,2}。一般叶边只延长选定端点的谱。",
+      "quantifiers": "proper 对一切共享端点的边，spectrum 对每个顶点及每个自然数颜色。",
+      "scope_and_credit": "Lin §8 的构造提供保持这些条件的局部操作。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许单边加孤立点。只有孤立点的图因正跨度覆盖条件离开候选集合。",
+      "clause": "isolates-and-components",
+      "conclusion": "普遍上界适用于该较广的图类，达到者可以选连通图。",
+      "definitions": "孤立点处谱条件左侧恒假，半开区间可为空。顶点类型始终为 Fin n。",
+      "dependencies": "Target 的结构及 IsGreatest 候选集合。Lin §1 允许孤立顶点，§2 从包含孤立点的总阶数开始。",
+      "hypotheses": "允许孤立点和不连通图，所有分量合用一个满足覆盖的全局色域。",
+      "nonvacuity": "每个 n≥3 都可构造单边加孤立点的见证。",
+      "quantifiers": "全部 n 个顶点均受谱条件约束，连通分量数量不受额外条件约束。",
+      "scope_and_credit": "保留原文对任意合格图的适用域。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=3 时精确等式为 2，K₂ 链的单层种子加叶得到 P₃。奇性也使固定解答的自然数商 (3n−4)/2 与目标商相等。",
+      "clause": "exact-maximum",
+      "conclusion": "最大跨度等于 (3n−5)/2，两向结论完整。",
+      "definitions": "IsGreatest 由成员关系与支配性组成，对 span 直接取极值等价于先取单图 W(G) 后取 M₄(n)。",
+      "dependencies": "Lin v1 定理 10.2 式 (27) 给普遍上界，推论 10.4 给偶阶种子，§8 给悬挂边操作。固定提交第 325 至 343 行分别完成达到性与上界。",
+      "hypotheses": "奇性保证 3n−5 为偶数，n≥3 保证分子至少为 4。合格见证必须正跨度、禁 K₅。",
+      "nonvacuity": "推论 10.4 的 p=2 链与 §8 的悬挂边给出全域达到者。固定解答以同一基例开始，并以 K₄ 附接归纳。",
+      "quantifiers": "对每个奇数 n≥3 存在跨度为该值的合格图和着色，且每个候选跨度都不大于该值。",
+      "scope_and_credit": "书面完整答案是 Lin v1 各部件合成的推论。Trureturing 固定提交是这一精确分支的完整形式化来源，其上界用实际割和势函数，其下界用 K₄ 附接。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2e290a2be639616ec7d4cf4eac254ca0646e273b3a6e27d5a0f2490e89e2ec61",
+  "repository": "lean4human/L4H-20261212-061353-EA91-OddOrderIntervalEdgeColoringSpanWithCliqueNumberAtMostFour",
+  "reviewer_operation": "site-review-S9uUYGu2l0RNNNT28qEbvD7csnmYEkWpJHbsh0T7bWQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "题号 L4H-20261212-061353-EA91-OddOrderIntervalEdgeColoringSpanWithCliqueNumberAtMostFour。同题同修订坐标与前次 comment 一致。冻结 README 第 5、9、13 行与登记英文字段逐字一致。登记中文译文保留相同的图类、奇数阶量词、精确值及两向证明责任。Target.lean 与登记 leanStatement 的 UTF-8 字节相同，SHA-256 与 targetDigest 一致。\n\n1. 登记的 §11 来源引文。固定原件是 Yu-Chia Lin, The Takagi Function and the Maximum Span of Interval Edge-Colorings, arXiv:2612.05310v1 [math.CO], 3 Dec 2026。PDF SHA-256 为 457986288ab4490e598e5853267bd0545f6a48cc4345e9005ca269242f8ff7d2。原件布局转录逐字节匹配索引文本，其 SHA-256 为 e717c4fc9b362a1e7a1ea34e8b0718d128f27d01056a02360727f3ab946c6f67。印刷页 31 的 Concluding perspective 原句（合并断行与数学排版）为 “Characterizing which odd orders satisfy M(n) = W*(n) (beginning at n = 15), and determining the remaining non-divisible cases of M_r(n), are natural directions for further work.” 题组选取后半句的 r=4、奇数 n≥3 特例，此时 4∤2n。前半句讨论无团限制的 M(n)，属于另一分支。 https://arxiv.org/html/2612.05310v1#S11.SS0.SSS0.Px1.p1\n\n2. 登记为 written-proof 的定理 10.2 引文。印刷页 26 式 (27) 对全部整数 r,n≥2 给出 M_r(n)≤⌊F_r(n)⌋。由 §1 印刷页 3 的级数定义求得 T(1/4)=1/2、T(1/2)=1/2，§10 印刷页 25 式 (25) 给出 h(n/4)=[T(n/2)−P(n/2)]/4=1/16，因为 n/2 是半整数，T 和 P 在半整数处分别取 1/2 和 1/4。代入 r=4 得 F₄(n)=3n/2−2+1/(2n)。奇数 n≥3 时 3n/2−2 是半整数，0<1/(2n)<1/2，故 ⌊F₄(n)⌋=(3n−5)/2。这是每个合格图及着色的上界。式 (28) 的直接等式限于偶数 n 且 r∣2n。 https://arxiv.org/html/2612.05310v1#S10.Thmtheorem2\n\n3. 推论 10.4 的单列引文。印刷页 27 取 p=2、L=(n−1)/2≥1，D(2)=1，得到恰有 n−1 个顶点的 P_L ⊠ K₂。它在 L≥2 时最大团为四，L=1 时为 K₂，跨度 w₀=3(n−1)/2−2。该引文给出偶阶构造。 https://arxiv.org/html/2612.05310v1#S10.Thmtheorem4\n\n4. §8 的单列引文。印刷页 22 定理 1.2 的证明在偶阶完全图的最大色边端点接一条新叶边，并把该边着为原最大色加一。将同一操作用于第 3 项的图，旧端点的连续谱增加最高一色，新顶点的谱为单点，其余顶点的谱保持原样。新顶点度为一，故 K₅-free 性保持，跨度成为 w₀+1=(3n−5)/2。n=3 时得到两色 P₃。§8 给出可移用的构造方法。第 2 至第 4 项合起来在全目标域给出完整书面解，冻结题目将这一推论单列。 https://arxiv.org/html/2612.05310v1#S8.2\n\n5. Trureturing 的 prior-solution 引文。补充索引将与登记及前次回执逐字一致的提交、路径及行号固定链接绑定到文件字节，SHA-256 为 15beb3857211d80049395f7366d8de6ed3741d27d2b6a1cc3db585f89714fdfe。文件第 24 行明确标识 Lin §11 的奇阶 r=4 分支，第 325 行 IntervalColoring.isGreatest_cliqueFree_of_odd 量化全部奇数 n≥3，给出相同 CliqueFree 5 条件及 IsGreatest 值。第 304 至 321 行从两色三顶点路径出发，每次沿颜色 1 的边附接 K₄，增加两个顶点与三个颜色，并以第 255 至 302 行证明保持禁 K₅ 性。第 331 至 343 行对任意候选着色应用实际偶割轮廓和 Turán 容量以及第 97 至 202 行的势函数估计，将上界 (3*n−4)/2 在奇数 n 的自然数除法下化为 (3*n−5)/2。该定理的候选集合只要求存在相应着色见证。即使跨度零有见证，将它删去也保留同一个至少为二的最大值。这是全分支的形式化解答源文件，补齐前次所缺的固定原件。 https://github.com/the-omega-institute/trureturing/blob/fb9319d88086d505f076dca4f0a3915c262d5bae/D5/S3/Combinatorics/Graph/EdgeColouring/IntervalColoring/CliqueFreeFourOdd.lean#L325\n\n四条论文引用以固定 PDF 的印刷页和节、式、定理定位。审查范围为 PDF 正文、固定 Lean 源文件及冻结题面的文本对应。",
+  "source_digest": "8ed6ebec5e836dde07acc239b8311afb885ab2461818cf808c099325ca024ef7",
+  "target_id": "proposition"
+}
